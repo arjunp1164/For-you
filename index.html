@@ -30,7 +30,7 @@ h2 { font-family: 'Dancing Script', cursive; font-size: 2.3rem; color: #ff8fa3; 
 .cake-hint { font-size: 0.9rem; color: #ffb3c1; margin-top: 12px; }
 .reasons-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 15px; }
 .reasons-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 16px; }
-.flip-card { height: 155px; perspective: 1000px; cursor: pointer; }
+.flip-card { height: 195px; perspective: 1000px; cursor: pointer; }
 .flip-card.featured { grid-column: 1 / -1; height: 140px; }
 .flip-inner { position: relative; width: 100%; height: 100%; text-align: center; transition: transform 0.7s cubic-bezier(0.4, 0.2, 0.2, 1); transform-style: preserve-3d; }
 .flip-card.flipped .flip-inner { transform: rotateY(180deg); }
@@ -39,7 +39,7 @@ h2 { font-family: 'Dancing Script', cursive; font-size: 2.3rem; color: #ff8fa3; 
 .flip-front span { font-family: 'Dancing Script', cursive; font-size: 1.7rem; color: #fff0f3; text-shadow: 0 2px 8px rgba(0,0,0,0.3); }
 .flip-front small { font-size: 0.72rem; color: #ffccd5; margin-top: 6px; letter-spacing: 0.5px; opacity: 0.85; }
 .flip-card.featured .flip-front { background: linear-gradient(135deg, #ff4d6d, #800f2f); border: 1px solid #ffb3c1; box-shadow: 0 10px 25px rgba(255, 77, 109, 0.5); }
-.flip-back { background: linear-gradient(135deg, #fff0f3, #ffccd5); color: #590d22; transform: rotateY(180deg); font-weight: 500; font-size: 0.92rem; line-height: 1.5; border: 1px solid #ff8fa3; box-shadow: 0 8px 20px rgba(0, 0, 0, 0.3); }
+.flip-back { background: linear-gradient(135deg, #fff0f3, #ffccd5); color: #590d22; transform: rotateY(180deg); font-weight: 500; font-size: 0.85rem; line-height: 1.4; padding: 14px; border: 1px solid #ff8fa3; box-shadow: 0 8px 20px rgba(0, 0, 0, 0.3); }
 .flip-card.featured .flip-back { font-family: 'Dancing Script', cursive; font-size: 1.65rem; font-weight: 700; color: #800f2f; }
 .timeline { display: flex; flex-direction: column; gap: 20px; text-align: left; border-left: 2px solid #ff758f; padding-left: 20px; margin-left: 10px; }
 .memory { background: rgba(0, 0, 0, 0.25); padding: 15px; border-radius: 16px; position: relative; }
