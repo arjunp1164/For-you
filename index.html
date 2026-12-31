@@ -1,0 +1,163 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Happy Birthday, Jaanki! ❤️</title>
+<link href="https://googleapis.com" rel="stylesheet">
+<style>
+* { margin: 0; padding: 0; box-sizing: border-box; }
+body { background: linear-gradient(135deg, #1a0b1c 0%, #3d1233 50%, #1a0b1c 100%); color: #fff; font-family: 'Poppins', sans-serif; min-height: 100vh; overflow-x: hidden; padding-bottom: 60px; }
+.music-player { position: fixed; top: 20px; right: 20px; background: rgba(255, 77, 109, 0.25); backdrop-filter: blur(10px); border: 1px solid rgba(255, 182, 193, 0.4); padding: 10px 18px; border-radius: 50px; display: flex; align-items: center; gap: 10px; cursor: pointer; z-index: 100; box-shadow: 0 5px 15px rgba(0,0,0,0.3); }
+.music-player span { font-size: 0.85rem; font-weight: 600; color: #ffccd5; }
+.wrapper { max-width: 750px; margin: 0 auto; padding: 80px 20px 20px; display: flex; flex-direction: column; gap: 35px; position: relative; z-index: 10; }
+.card { background: rgba(255, 255, 255, 0.07); backdrop-filter: blur(12px); border: 1px solid rgba(255, 182, 193, 0.2); border-radius: 24px; padding: 35px 25px; text-align: center; box-shadow: 0 15px 35px rgba(0, 0, 0, 0.4); }
+h1 { font-family: 'Dancing Script', cursive; font-size: 3.5rem; color: #ff758f; text-shadow: 0 0 15px rgba(255, 117, 143, 0.5); margin-bottom: 10px; }
+h2 { font-family: 'Dancing Script', cursive; font-size: 2.3rem; color: #ff8fa3; margin-bottom: 20px; }
+.subtitle { color: #ffccd5; font-size: 1rem; margin-bottom: 25px; font-weight: 300; }
+.photo-frame { width: 200px; height: 200px; margin: 0 auto 20px; border-radius: 50%; padding: 6px; background: linear-gradient(45deg, #ff4d6d, #ffb3c1); box-shadow: 0 10px 25px rgba(255, 77, 109, 0.4); }
+.photo-frame img { width: 100%; height: 100%; object-fit: cover; border-radius: 50%; }
+.cake-area { margin: 20px auto; position: relative; width: 220px; height: 160px; cursor: pointer; }
+.cake-base { position: absolute; bottom: 0; left: 20px; width: 180px; height: 70px; background: #ff758f; border-radius: 12px 12px 0 0; box-shadow: inset 0 -15px #ff4d6d; }
+.cake-icing { position: absolute; bottom: 55px; left: 15px; width: 190px; height: 22px; background: #fff0f3; border-radius: 12px; }
+.candles { position: absolute; bottom: 75px; left: 55px; display: flex; gap: 35px; }
+.candle { width: 10px; height: 40px; background: repeating-linear-gradient(45deg, #fff, #fff 5px, #ff4d6d 5px, #ff4d6d 10px); border-radius: 3px; position: relative; }
+.flame { position: absolute; top: -18px; left: -2px; width: 14px; height: 18px; background: radial-gradient(circle, #fff 10%, #ffbe0b 50%, #fb5607 90%); border-radius: 50% 50% 50% 50% / 60% 60% 40% 40%; box-shadow: 0 0 15px #ffbe0b; animation: flicker 0.6s infinite alternate; transition: opacity 0.4s, transform 0.4s; }
+.flame.out { opacity: 0; transform: scale(0); }
+@keyframes flicker { from { transform: scale(1); } to { transform: scale(1.15) rotate(3deg); } }
+.cake-hint { font-size: 0.9rem; color: #ffb3c1; margin-top: 12px; }
+.reasons-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 15px; }
+.flip-card { height: 140px; perspective: 1000px; cursor: pointer; }
+.flip-inner { position: relative; width: 100%; height: 100%; text-align: center; transition: transform 0.6s; transform-style: preserve-3d; }
+.flip-card.flipped .flip-inner { transform: rotateY(180deg); }
+.flip-front, .flip-back { position: absolute; width: 100%; height: 100%; backface-visibility: hidden; border-radius: 16px; display: flex; align-items: center; justify-content: center; padding: 15px; font-size: 0.9rem; }
+.flip-front { background: linear-gradient(135deg, #ff4d6d, #c9184a); font-weight: 600; box-shadow: 0 6px 15px rgba(201, 24, 74, 0.3); }
+.flip-back { background: rgba(255, 240, 243, 0.95); color: #590d22; transform: rotateY(180deg); font-weight: 500; }
+.timeline { display: flex; flex-direction: column; gap: 20px; text-align: left; border-left: 2px solid #ff758f; padding-left: 20px; margin-left: 10px; }
+.memory { background: rgba(0, 0, 0, 0.25); padding: 15px; border-radius: 16px; position: relative; }
+.memory::before { content: '❤️'; position: absolute; left: -31px; top: 15px; font-size: 14px; }
+.memory img { width: 100%; max-height: 220px; object-fit: cover; border-radius: 12px; margin-bottom: 10px; }
+.memory-date { font-size: 0.8rem; color: #ff8fa3; font-weight: 600; }
+.memory-caption { font-size: 0.95rem; color: #fff0f3; margin-top: 4px; }
+.story-text { text-align: left; line-height: 1.8; font-size: 0.95rem; color: #fff0f3; background: rgba(0, 0, 0, 0.2); padding: 22px; border-radius: 16px; }
+.btn { background: linear-gradient(45deg, #ff4d6d, #ff758f); color: white; border: none; padding: 14px 32px; font-size: 1rem; font-weight: 600; border-radius: 50px; cursor: pointer; box-shadow: 0 8px 20px rgba(255, 77, 109, 0.4); }
+.letter { display: none; margin-top: 20px; text-align: left; background: rgba(0, 0, 0, 0.3); padding: 25px; border-radius: 16px; line-height: 1.7; font-size: 0.95rem; color: #fff0f3; animation: fadeIn 0.8s ease forwards; }
+@keyframes fadeIn { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: translateY(0); } }
+.heart { position: fixed; bottom: -20px; color: #ff4d6d; animation: floatUp linear infinite; opacity: 0.7; z-index: 1; pointer-events: none; }
+@keyframes floatUp { 0% { transform: translateY(0) rotate(0deg); opacity: 0.8; } 100% { transform: translateY(-110vh) rotate(360deg); opacity: 0; } }
+</style>
+</head>
+<body>
+<div class="music-player" onclick="toggleMusic()">
+  <span id="musicIcon">🎵</span>
+  <span id="musicText">Play Our Song</span>
+</div>
+<audio id="bgMusic" loop><source src="song.mp3" type="audio/mpeg"></audio>
+
+<div class="wrapper">
+  <div class="card">
+    <h1>Happy Birthday, Jaanki!</h1>
+    <p class="subtitle">Today is all about celebrating the most amazing person in my life.</p>
+    <div class="photo-frame"><img src="main.jpg" alt="Us"></div>
+  </div>
+
+  <div class="card">
+    <h2>Make a Wish, Jaanki! 🎂</h2>
+    <div class="cake-area" onclick="blowCandles()">
+      <div class="candles">
+        <div class="candle"><div class="flame"></div></div>
+        <div class="candle"><div class="flame"></div></div>
+        <div class="candle"><div class="flame"></div></div>
+      </div>
+      <div class="cake-icing"></div>
+      <div class="cake-base"></div>
+    </div>
+    <p class="cake-hint" id="cakeStatus">Tap the cake to blow out your candles! ✨</p>
+  </div>
+
+  <div class="card">
+    <h2>Reasons Why I Love You 💖</h2>
+    <p class="subtitle">Tap each card to flip it</p>
+    <div class="reasons-grid">
+      <div class="flip-card" onclick="this.classList.toggle('flipped')"><div class="flip-inner"><div class="flip-front">Reason #1</div><div class="flip-back">Your smile instantly makes my worst days better.</div></div></div>
+      <div class="flip-card" onclick="this.classList.toggle('flipped')"><div class="flip-inner"><div class="flip-front">Reason #2</div><div class="flip-back">You are the kindest, most mature soul who truly cares for me.</div></div></div>
+      <div class="flip-card" onclick="this.classList.toggle('flipped')"><div class="flip-inner"><div class="flip-front">Reason #3</div><div class="flip-back">No distance or coincidence could ever keep us apart.</div></div></div>
+      <div class="flip-card" onclick="this.classList.toggle('flipped')"><div class="flip-inner"><div class="flip-front">Reason #4</div><div class="flip-back">You look effortlessly gorgeous every single day.</div></div></div>
+    </div>
+  </div>
+
+  <div class="card">
+    <h2>Our Favorite Memories 📸</h2>
+    <div class="timeline">
+      <div class="memory">
+        <img src="memory1.jpg" alt="Memory 1">
+        <div class="memory-date">The Beginning</div>
+        <div class="memory-caption">The day everything changed for the better.</div>
+      </div>
+      <div class="memory">
+        <img src="memory2.jpg" alt="Memory 2">
+        <div class="memory-date">My Favorite Day</div>
+        <div class="memory-caption">Still one of my favorite laughs with you.</div>
+      </div>
+    </div>
+  </div>
+
+  <div class="card">
+    <h2>Written in Destiny ✨</h2>
+    <div class="story-text">
+      <p>Out of over a billion people in this country and despite the distance between us, our paths kept crossing in ways that felt completely written by destiny. From randomly bumping into each other in a YouTube live chat, to a Telegram group chat, and then crossing paths all over again on an Instagram group—the coincidences amazed both of us.</p><br>
+      <p>Finding each other once is luck, finding each other three times against impossible odds is fate. We didn't find each other just to pass the time; we found each other for the rest of our lives.</p><br>
+      <p>I am so grateful to have you as my life partner—a mature, caring woman who stands by me and understands me like no one else. Having you in my life is truly the greatest gift I could ever ask for.</p>
+    </div>
+  </div>
+
+  <div class="card">
+    <h2>A Note For You 💌</h2>
+    <button class="btn" id="revealBtn" onclick="openLetter()">Tap to Read Your Letter</button>
+    <div class="letter" id="loveLetter">
+      <p><strong>My Dearest Jaanki,</strong></p><br>
+      <p>Happy Birthday! Every single day with you feels like a gift, and I am so grateful to have you by my side. You bring so much warmth, maturity, and love into my world.</p><br>
+      <p>I hope this new year of your life brings you endless happiness and everything your heart wishes for. I can't wait to spend the rest of our lives making a million more memories together!</p><br>
+      <p>Forever yours,<br><strong>Adiraj ❤️</strong></p>
+    </div>
+  </div>
+</div>
+
+<script>
+const music = document.getElementById('bgMusic');
+const musicText = document.getElementById('musicText');
+const musicIcon = document.getElementById('musicIcon');
+let isPlaying = false;
+function toggleMusic() {
+  if (isPlaying) { music.pause(); musicText.textContent = "Play Our Song"; musicIcon.textContent = "🎵"; }
+  else { music.play(); musicText.textContent = "Pause Song"; musicIcon.textContent = "⏸️"; }
+  isPlaying = !isPlaying;
+}
+let candlesBlown = false;
+function blowCandles() {
+  if (candlesBlown) return;
+  document.querySelectorAll('.flame').forEach(f => f.classList.add('out'));
+  document.getElementById('cakeStatus').textContent = "Yay! May all your wishes come true, Jaanki! 🎉❤️";
+  candlesBlown = true;
+  burstHearts(35);
+}
+function openLetter() {
+  document.getElementById('loveLetter').style.display = 'block';
+  document.getElementById('revealBtn').style.display = 'none';
+  burstHearts(25);
+}
+function createHeart() {
+  const heart = document.createElement('div');
+  heart.classList.add('heart');
+  heart.innerHTML = '❤️';
+  heart.style.left = Math.random() * 100 + 'vw';
+  heart.style.animationDuration = (Math.random() * 3 + 3) + 's';
+  heart.style.fontSize = (Math.random() * 14 + 14) + 'px';
+  document.body.appendChild(heart);
+  setTimeout(() => heart.remove(), 6000);
+}
+function burstHearts(count) { for (let i = 0; i < count; i++) setTimeout(createHeart, i * 80); }
+setInterval(createHeart, 700);
+</script>
+</body>
+</html>
