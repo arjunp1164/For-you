@@ -29,12 +29,18 @@ h2 { font-family: 'Dancing Script', cursive; font-size: 2.3rem; color: #ff8fa3; 
 @keyframes flicker { from { transform: scale(1); } to { transform: scale(1.15) rotate(3deg); } }
 .cake-hint { font-size: 0.9rem; color: #ffb3c1; margin-top: 12px; }
 .reasons-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 15px; }
-.flip-card { height: 140px; perspective: 1000px; cursor: pointer; }
-.flip-inner { position: relative; width: 100%; height: 100%; text-align: center; transition: transform 0.6s; transform-style: preserve-3d; }
+.reasons-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 16px; }
+.flip-card { height: 155px; perspective: 1000px; cursor: pointer; }
+.flip-card.featured { grid-column: 1 / -1; height: 140px; }
+.flip-inner { position: relative; width: 100%; height: 100%; text-align: center; transition: transform 0.7s cubic-bezier(0.4, 0.2, 0.2, 1); transform-style: preserve-3d; }
 .flip-card.flipped .flip-inner { transform: rotateY(180deg); }
-.flip-front, .flip-back { position: absolute; width: 100%; height: 100%; backface-visibility: hidden; border-radius: 16px; display: flex; align-items: center; justify-content: center; padding: 15px; font-size: 0.9rem; }
-.flip-front { background: linear-gradient(135deg, #ff4d6d, #c9184a); font-weight: 600; box-shadow: 0 6px 15px rgba(201, 24, 74, 0.3); }
-.flip-back { background: rgba(255, 240, 243, 0.95); color: #590d22; transform: rotateY(180deg); font-weight: 500; }
+.flip-front, .flip-back { position: absolute; width: 100%; height: 100%; backface-visibility: hidden; border-radius: 20px; display: flex; flex-direction: column; align-items: center; justify-content: center; padding: 18px; }
+.flip-front { background: linear-gradient(135deg, rgba(255, 77, 109, 0.45), rgba(164, 19, 60, 0.75)); border: 1px solid rgba(255, 182, 193, 0.45); box-shadow: 0 8px 20px rgba(201, 24, 74, 0.35), inset 0 0 15px rgba(255, 255, 255, 0.1); }
+.flip-front span { font-family: 'Dancing Script', cursive; font-size: 1.7rem; color: #fff0f3; text-shadow: 0 2px 8px rgba(0,0,0,0.3); }
+.flip-front small { font-size: 0.72rem; color: #ffccd5; margin-top: 6px; letter-spacing: 0.5px; opacity: 0.85; }
+.flip-card.featured .flip-front { background: linear-gradient(135deg, #ff4d6d, #800f2f); border: 1px solid #ffb3c1; box-shadow: 0 10px 25px rgba(255, 77, 109, 0.5); }
+.flip-back { background: linear-gradient(135deg, #fff0f3, #ffccd5); color: #590d22; transform: rotateY(180deg); font-weight: 500; font-size: 0.92rem; line-height: 1.5; border: 1px solid #ff8fa3; box-shadow: 0 8px 20px rgba(0, 0, 0, 0.3); }
+.flip-card.featured .flip-back { font-family: 'Dancing Script', cursive; font-size: 1.65rem; font-weight: 700; color: #800f2f; }
 .timeline { display: flex; flex-direction: column; gap: 20px; text-align: left; border-left: 2px solid #ff758f; padding-left: 20px; margin-left: 10px; }
 .memory { background: rgba(0, 0, 0, 0.25); padding: 15px; border-radius: 16px; position: relative; }
 .memory::before { content: '❤️'; position: absolute; left: -31px; top: 15px; font-size: 14px; }
@@ -81,14 +87,40 @@ h2 { font-family: 'Dancing Script', cursive; font-size: 2.3rem; color: #ff8fa3; 
     <p class="cake-hint" id="cakeStatus">Tap the cake to blow out your candles! ✨</p>
   </div>
 
-  <div class="card">
+    <div class="card">
     <h2>Reasons Why I Love You 💖</h2>
-    <p class="subtitle">Tap each card to flip it</p>
+    <p class="subtitle">Tap each card to unlock a piece of my heart ✨</p>
     <div class="reasons-grid">
-      <div class="flip-card" onclick="this.classList.toggle('flipped')"><div class="flip-inner"><div class="flip-front">Reason #1</div><div class="flip-back">Your smile instantly makes my worst days better.</div></div></div>
-      <div class="flip-card" onclick="this.classList.toggle('flipped')"><div class="flip-inner"><div class="flip-front">Reason #2</div><div class="flip-back">You are the kindest, most mature soul who truly cares for me.</div></div></div>
-      <div class="flip-card" onclick="this.classList.toggle('flipped')"><div class="flip-inner"><div class="flip-front">Reason #3</div><div class="flip-back">No distance or coincidence could ever keep us apart.</div></div></div>
-      <div class="flip-card" onclick="this.classList.toggle('flipped')"><div class="flip-inner"><div class="flip-front">Reason #4</div><div class="flip-back">You look effortlessly gorgeous every single day.</div></div></div>
+      <div class="flip-card" onclick="this.classList.toggle('flipped')">
+        <div class="flip-inner">
+          <div class="flip-front"><span>Reason #1</span><small>Tap to reveal 💌</small></div>
+          <div class="flip-back">Your smile has the magic to turn my hardest days into my happiest ones.</div>
+        </div>
+      </div>
+      <div class="flip-card" onclick="this.classList.toggle('flipped')">
+        <div class="flip-inner">
+          <div class="flip-front"><span>Reason #2</span><small>Tap to reveal 💌</small></div>
+          <div class="flip-back">Your maturity, kindness, and the way you genuinely care for me mean everything.</div>
+        </div>
+      </div>
+      <div class="flip-card" onclick="this.classList.toggle('flipped')">
+        <div class="flip-inner">
+          <div class="flip-front"><span>Reason #3</span><small>Tap to reveal 💌</small></div>
+          <div class="flip-back">Even with distance and a billion people around, destiny kept leading me back to you.</div>
+        </div>
+      </div>
+      <div class="flip-card" onclick="this.classList.toggle('flipped')">
+        <div class="flip-inner">
+          <div class="flip-front"><span>Reason #4</span><small>Tap to reveal 💌</small></div>
+          <div class="flip-back">You look effortlessly breathtaking every single time I see you.</div>
+        </div>
+      </div>
+      <div class="flip-card featured" onclick="this.classList.toggle('flipped')">
+        <div class="flip-inner">
+          <div class="flip-front"><span>The Truth ❤️</span><small>Tap for the biggest reason ✨</small></div>
+          <div class="flip-back">I don't need any reason to love you—my heart simply chose you for life.</div>
+        </div>
+      </div>
     </div>
   </div>
 
