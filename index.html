@@ -8,8 +8,10 @@
 <style>
 * { margin: 0; padding: 0; box-sizing: border-box; }
 body { background: linear-gradient(135deg, #1a0b1c 0%, #3d1233 50%, #1a0b1c 100%); color: #fff; font-family: 'Poppins', sans-serif; min-height: 100vh; overflow-x: hidden; padding-bottom: 60px; }
-.music-player { position: fixed; top: 20px; right: 20px; background: rgba(255, 77, 109, 0.25); backdrop-filter: blur(10px); border: 1px solid rgba(255, 182, 193, 0.4); padding: 10px 18px; border-radius: 50px; display: flex; align-items: center; gap: 10px; cursor: pointer; z-index: 100; box-shadow: 0 5px 15px rgba(0,0,0,0.3); }
-.music-player span { font-size: 0.85rem; font-weight: 600; color: #ffccd5; }
+.music-player { position: fixed; top: 16px; right: 16px; background: rgba(45, 12, 36, 0.85); backdrop-filter: blur(10px); border: 1px solid rgba(255, 182, 193, 0.4); padding: 8px 14px; border-radius: 50px; display: flex; align-items: center; gap: 8px; z-index: 100; box-shadow: 0 5px 15px rgba(0,0,0,0.4); }
+.music-btn { background: none; border: none; color: #ffccd5; font-size: 0.9rem; font-weight: 600; cursor: pointer; display: flex; align-items: center; gap: 5px; font-family: 'Poppins', sans-serif; }
+.song-select { background: rgba(255, 77, 109, 0.25); color: #fff; border: 1px solid rgba(255, 182, 193, 0.4); border-radius: 20px; padding: 4px 10px; font-size: 0.8rem; font-family: 'Poppins', sans-serif; outline: none; cursor: pointer; }
+.song-select option { background: #2d0c24; color: #fff; }
 .wrapper { max-width: 750px; margin: 0 auto; padding: 80px 20px 20px; display: flex; flex-direction: column; gap: 35px; position: relative; z-index: 10; }
 .card { background: rgba(255, 255, 255, 0.07); backdrop-filter: blur(12px); border: 1px solid rgba(255, 182, 193, 0.2); border-radius: 24px; padding: 35px 25px; text-align: center; box-shadow: 0 15px 35px rgba(0, 0, 0, 0.4); }
 h1 { font-family: 'Dancing Script', cursive; font-size: 3.5rem; color: #ff758f; text-shadow: 0 0 15px rgba(255, 117, 143, 0.5); margin-bottom: 10px; }
@@ -36,7 +38,7 @@ h2 { font-family: 'Dancing Script', cursive; font-size: 2.3rem; color: #ff8fa3; 
 .timeline { display: flex; flex-direction: column; gap: 20px; text-align: left; border-left: 2px solid #ff758f; padding-left: 20px; margin-left: 10px; }
 .memory { background: rgba(0, 0, 0, 0.25); padding: 15px; border-radius: 16px; position: relative; }
 .memory::before { content: '❤️'; position: absolute; left: -31px; top: 15px; font-size: 14px; }
-.memory img { width: 100%; max-height: 220px; object-fit: cover; border-radius: 12px; margin-bottom: 10px; }
+.memory img { width: 100%; max-height: 260px; object-fit: cover; border-radius: 12px; margin-bottom: 10px; }
 .memory-date { font-size: 0.8rem; color: #ff8fa3; font-weight: 600; }
 .memory-caption { font-size: 0.95rem; color: #fff0f3; margin-top: 4px; }
 .story-text { text-align: left; line-height: 1.8; font-size: 0.95rem; color: #fff0f3; background: rgba(0, 0, 0, 0.2); padding: 22px; border-radius: 16px; }
@@ -48,11 +50,15 @@ h2 { font-family: 'Dancing Script', cursive; font-size: 2.3rem; color: #ff8fa3; 
 </style>
 </head>
 <body>
-<div class="music-player" onclick="toggleMusic()">
-  <span id="musicIcon">🎵</span>
-  <span id="musicText">Play Our Song</span>
+<div class="music-player">
+  <button class="music-btn" onclick="toggleMusic()"><span id="musicIcon">🎵</span><span id="musicText">Play</span></button>
+  <select class="song-select" id="songSelect" onchange="changeSong()">
+    <option value="song.mp3">Lag Ja Gale ❤️</option>
+    <option value="song2.mp3">Raabta ✨</option>
+    <option value="song3.mp3">Tera Ban Jaunga 🌹</option>
+  </select>
 </div>
-<audio id="bgMusic" loop><source src="song.mp3" type="audio/mpeg"></audio>
+<audio id="bgMusic" loop src="song.mp3"></audio>
 
 <div class="wrapper">
   <div class="card">
@@ -99,6 +105,21 @@ h2 { font-family: 'Dancing Script', cursive; font-size: 2.3rem; color: #ff8fa3; 
         <div class="memory-date">My Favorite Day</div>
         <div class="memory-caption">Still one of my favorite laughs with you.</div>
       </div>
+      <div class="memory">
+        <img src="memory3.jpg" alt="Memory 3">
+        <div class="memory-date">Unforgettable Moments</div>
+        <div class="memory-caption">Every second with you feels like magic.</div>
+      </div>
+      <div class="memory">
+        <img src="memory4.jpg" alt="Memory 4">
+        <div class="memory-date">Pure Happiness</div>
+        <div class="memory-caption">Your smile is my favorite view in the world.</div>
+      </div>
+      <div class="memory">
+        <img src="memory5.jpg" alt="Memory 5">
+        <div class="memory-date">Forever & Always</div>
+        <div class="memory-caption">Here's to a lifetime of memories together.</div>
+      </div>
     </div>
   </div>
 
@@ -127,11 +148,19 @@ h2 { font-family: 'Dancing Script', cursive; font-size: 2.3rem; color: #ff8fa3; 
 const music = document.getElementById('bgMusic');
 const musicText = document.getElementById('musicText');
 const musicIcon = document.getElementById('musicIcon');
+const songSelect = document.getElementById('songSelect');
 let isPlaying = false;
 function toggleMusic() {
-  if (isPlaying) { music.pause(); musicText.textContent = "Play Our Song"; musicIcon.textContent = "🎵"; }
-  else { music.play(); musicText.textContent = "Pause Song"; musicIcon.textContent = "⏸️"; }
+  if (isPlaying) { music.pause(); musicText.textContent = "Play"; musicIcon.textContent = "🎵"; }
+  else { music.play(); musicText.textContent = "Pause"; musicIcon.textContent = "⏸️"; }
   isPlaying = !isPlaying;
+}
+function changeSong() {
+  music.src = songSelect.value;
+  music.play();
+  isPlaying = true;
+  musicText.textContent = "Pause";
+  musicIcon.textContent = "⏸️";
 }
 let candlesBlown = false;
 function blowCandles() {
